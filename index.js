@@ -1195,6 +1195,12 @@ client.on('messageCreate', message => {
     });
   }
 
+    if (msgContent.includes(`${botMention} salami`) || msgContent.includes(`${botMentionWithNickname} salami`)) {
+    message.channel.send({
+      files: ['./salami.jpeg']
+    });
+  }
+
   if (msgContent === 'gofy a phone') {
     message.reply('https://www.youtube.com/shorts/i2--25-N3vs');
   }
