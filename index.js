@@ -863,6 +863,25 @@ client.on('messageCreate', async (message) => {
   }
 });
 
+client.on('messageCreate', message => {
+  if (message.content.startsWith('/joke')) {
+    const reasons = [
+      'Are you a smart fella, or a fart smella!?',
+      'SteavenGamerYT',
+      'A sandwich with 10 slices of salami.',
+      'no ping for me :(',
+      '1 person was in evlator why did he go to the floor level 1? its becouse he is short.',
+      'someone wasfasting went to kitchen and slipped on the ground , his slipper flied out,hitten a knife, theapple fallen intohismouth, thenthe knifefallenonpizza so it cut it midflyandwentintohismouth thenacokehitten by a flyerwentintohisthrought andthen called scholarif he ruinedhisfast or itshalalto continue fasting',
+      'there was 2 none Muslims in desert city. they found a mosque and they decided to go to visit it to get food and care. so person A said I will say that my name is Ahmed instead of David to get food and care. person B said I will keep my name as it is (John). person A said bro they wont give you a thing and copy my trick. Person B refused and told him that he will keep it as it is. when they entered the mosque they asked for there names. and they gave person B (john) food and water. and when person A asked for food and water, they said "oh good one Ahmed (good joke), we are in Ramadan brother you forgot?"',
+    ];
+    // Choose a random reason from the array
+    const randomIndex = Math.floor(Math.random() * reasons.length);
+    const randomReason = reasons[randomIndex];
+
+    // Send the random reason as a message
+    message.channel.send(`${randomReason}`);
+  }
+});
 
 client.on('messageCreate', message => {
   if (message.content.startsWith('/reasons-why-to-never-upgrade-to-windows-11')) {
@@ -1093,21 +1112,6 @@ client.on('messageCreate', message => {
       'Troubleshooting requires online help.',
       'Offline fixes limited.',
       'System feels less “lightweight” overall.'
-    ];
-    // Choose a random reason from the array
-    const randomIndex = Math.floor(Math.random() * reasons.length);
-    const randomReason = reasons[randomIndex];
-
-    client.on('messageCreate', message => {
-  if (message.content.startsWith('/joke')) {
-    const reasons = [
-      'Are you a smart fella, or a fart smella!?',
-      'SteavenGamerYT.',
-      '1 person was in evlator why did he go to the floor level 1? its becouse he is short.',
-      'A sandwich with 10 slices of salami.',
-      'no ping for me :(',
-      'someone wasfasting went to kitchen and slipped on the ground , his slipper flied out,hitten a knife, theapple fallen intohismouth, thenthe knifefallenonpizza so it cut it midflyandwentintohismouth thenacokehitten by a flyerwentintohisthrought andthen called scholarif he ruinedhisfast or itshalalto continue fasting',
-      'there was 2 none Muslims in desert city. they found a mosque and they decided to go to visit it to get food and care. so person A said I will say that my name is Ahmed instead of David to get food and care. person B said I will keep my name as it is (John). person A said bro they wont give you a thing and copy my trick. Person B refused and told him that he will keep it as it is. when they entered the mosque they asked for there names. and they gave person B (john) food and water. and when person A asked for food and water, they said "oh good one Ahmed (good joke), we are in Ramadan brother you forgot?"',
     ];
     // Choose a random reason from the array
     const randomIndex = Math.floor(Math.random() * reasons.length);
