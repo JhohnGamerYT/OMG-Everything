@@ -864,6 +864,29 @@ client.on('messageCreate', async (message) => {
 });
 
 client.on('messageCreate', message => {
+  if (message.content.startsWith('/salami')) {
+    const reasons = [
+      'https://raw.githubusercontent.com/JhohnGamerYT/OMG-Everything/refs/heads/main/salamilibrary/salami1.jpeg',
+      'https://raw.githubusercontent.com/JhohnGamerYT/OMG-Everything/refs/heads/main/salamilibrary/salami2.jpeg',
+      'https://raw.githubusercontent.com/JhohnGamerYT/OMG-Everything/refs/heads/main/salamilibrary/salami3.jpeg',
+      'https://raw.githubusercontent.com/JhohnGamerYT/OMG-Everything/refs/heads/main/salamilibrary/salami4.jpeg',
+      'https://raw.githubusercontent.com/JhohnGamerYT/OMG-Everything/refs/heads/main/salamilibrary/salami5.jpeg',
+      'https://raw.githubusercontent.com/JhohnGamerYT/OMG-Everything/refs/heads/main/salamilibrary/salami6.jpeg',
+      'https://raw.githubusercontent.com/JhohnGamerYT/OMG-Everything/refs/heads/main/salamilibrary/salami7.gif',
+      'https://raw.githubusercontent.com/JhohnGamerYT/OMG-Everything/refs/heads/main/salamilibrary/salami8.jpeg',
+      'https://raw.githubusercontent.com/JhohnGamerYT/OMG-Everything/refs/heads/main/salamilibrary/salami9.jpeg',
+      'https://raw.githubusercontent.com/JhohnGamerYT/OMG-Everything/refs/heads/main/salamilibrary/salami10.gif',
+    ];
+    // Choose a random reason from the array
+    const randomIndex = Math.floor(Math.random() * reasons.length);
+    const randomReason = reasons[randomIndex];
+
+    // Send the random reason as a message
+    message.channel.send(`${randomReason}`);
+  }
+});
+
+client.on('messageCreate', message => {
   if (message.content.startsWith('/joke')) {
     const reasons = [
       'Are you a smart fella, or a fart smella!?',
