@@ -1205,6 +1205,10 @@ client.on('messageCreate', message => {
     message.reply('https://www.youtube.com/shorts/i2--25-N3vs');
   }
 
+  if (msgContent.includes(`${botMention} why crash car`) || msgContent.includes(`${botMentionWithNickname} why crash car`)) {
+    message.reply('cc: @Evan Yeoh');
+  }
+
   // Any other message code you had goes here...
 
 }); // <-- This is the closing bracket for the messageCreate event
