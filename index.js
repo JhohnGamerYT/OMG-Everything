@@ -348,32 +348,6 @@ client.on("guildMemberRemove", (member) => {
   channel.send(`${member.user.tag} left the server.`); // Customized message to be sent in the channel
 });
 
-client.on('messageCreate', async (message) => {
-  if (message.author.bot) return; // Ignore messages from other bots and self
-  if (!message.guild) return; // Ignore DMs
-
-  const allowedDomains = ['wiki.archlinux.org', 'wiki.artixlinux.org', 'ubuntu.com', 'fedoraproject.org', 'microsoft.com', 'freebsd.org', 'gentoo.org', 'github.com', 'gitlab.gnome.org', 'bugs.kde.org', 'kde.org', 'gnome.org', 'pop.system76.com', 'linuxmint.com', 'tenor.com', 'ix.io', 'youtube.com', 'klipy.com', 'cdn.discordapp.com'];
-  const hasLinkPermission = message.member?.permissions?.has(PermissionsBitField.Flags.Administrator) ?? false;
-  const messageContent = message.content.toLowerCase(); // Convert message content to lowercase for case-insensitive matching
-
-  const hasLink = /(http|https):\/\/(\S+)\.(\S+)/gi.test(messageContent);
-
-  const isAllowedLink = allowedDomains.some((domain) => {
-    const regex = new RegExp(`${domain.replace('.', '\\.')}`, 'gi');
-    return regex.test(messageContent);
-  });
-
-  if (hasLink && !hasLinkPermission && !isAllowedLink && message.author.id !== client.user.id) {
-    message.reply('Sorry, you are not allowed to post links in this server! Your message has been deleted.')
-      .then((replyMessage) => {
-        message.delete().catch(console.error);
-        setTimeout(() => {
-          replyMessage.delete().catch(console.error);
-        }, 15000);
-      })
-      .catch(console.error);
-  }
-});
 
 // --- UPGRADED SWEAR FILTER ---
 
