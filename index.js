@@ -849,7 +849,7 @@ client.on('messageCreate', message => {
       'https://raw.githubusercontent.com/JhohnGamerYT/OMG-Everything/refs/heads/main/salamilibrary/salami7.gif',
       'https://raw.githubusercontent.com/JhohnGamerYT/OMG-Everything/refs/heads/main/salamilibrary/salami8.jpeg',
       'https://raw.githubusercontent.com/JhohnGamerYT/OMG-Everything/refs/heads/main/salamilibrary/salami9.jpeg',
-      'https://raw.githubusercontent.com/JhohnGamerYT/OMG-Everything/refs/heads/main/salamilibrary/salami10.gif',
+      'http://raw.githubusercontent.com/JhohnGamerYT/OMG-Everything/refs/heads/main/salamilibrary/salami10.gif',
     ];
     // Choose a random reason from the array
     const randomIndex = Math.floor(Math.random() * reasons.length);
