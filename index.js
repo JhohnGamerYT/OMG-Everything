@@ -320,6 +320,10 @@ client.on("messageCreate", (message) => {
     message.reply("SO HALAL MODE.");
     return;
   }
+  if (lowerCaseMessage === "/esex") {
+    message.reply("# Let's have esex***!***");
+    return;
+  }
   if (lowerCaseMessage === "hi bitch") {
     message.reply("SO HARAM MODE.");
     return;
@@ -834,6 +838,23 @@ client.on('messageCreate', async (message) => {
       fs.rm(tempPath, { force: true }, () => { });
       console.error(`Request failed for ${originalName}:`, err);
     });
+  }
+});
+
+client.on('messageCreate', message => {
+  if (message.content.startsWith('/music')) {
+    const reasons = [
+      'https://www.youtube.com/watch?v=Fez7p8hcp84',
+      'https://www.youtube.com/watch?v=0UPDBODtxzw',
+      'https://www.youtube.com/watch?v=5dPwBWvmcbQ',
+      'https://www.youtube.com/watch?v=moqSDF7dz9o',
+    ];
+    // Choose a random reason from the array
+    const randomIndex = Math.floor(Math.random() * reasons.length);
+    const randomReason = reasons[randomIndex];
+
+    // Send the random reason as a message
+    message.channel.send(`${randomReason}`);
   }
 });
 
